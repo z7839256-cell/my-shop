@@ -3,40 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Shop - Minimalist</title>
+    <title>Global Online Store</title>
+    <!-- 使用 Tailwind CSS 让界面好看 -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .paypal-button-container { width: 100%; max-width: 350px; margin: 0 auto; }
+    </style>
 </head>
-<body class="bg-gray-50">
-    <!-- 导航栏 -->
-    <nav class="p-6 bg-white shadow-sm flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-blue-600">MY STORE</h1>
-        <div class="space-x-4">
-            <a href="#" class="text-gray-600">Home</a>
-            <button class="bg-blue-600 text-white px-4 py-2 rounded">Cart (0)</button>
-        </div>
-    </nav>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
 
-    <!-- 产品区域 -->
-    <main class="max-w-6xl mx-auto p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- 产品 1 -->
-        <div class="bg-white p-4 border rounded-lg shadow-hover">
-            <img src="https://via.placeholder.com/300" alt="Product" class="w-full h-48 object-cover mb-4">
-            <h3 class="text-lg font-semibold">Minimalist Watch</h3>
-            <p class="text-gray-500">$29.99</p>
-            <button class="mt-4 w-full bg-black text-white py-2 rounded">Buy Now</button>
+    <!-- 产品卡片 -->
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <!-- 产品图片 -->
+        <div class="h-64 bg-gray-200">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600" 
+                 alt="Product Image" class="w-full h-full object-cover">
         </div>
 
-        <!-- 产品 2 -->
-        <div class="bg-white p-4 border rounded-lg">
-            <img src="https://via.placeholder.com/300" alt="Product" class="w-full h-48 object-cover mb-4">
-            <h3 class="text-lg font-semibold">Smart Earbuds</h3>
-            <p class="text-gray-500">$49.99</p>
-            <button class="mt-4 w-full bg-black text-white py-2 rounded">Buy Now</button>
+        <!-- 产品信息 -->
+        <div class="p-6 text-center">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Premium Watch</h1>
+            <p class="text-gray-500 mb-6 text-sm">Worldwide Express Shipping | Secure Checkout</p>
+            
+            <!-- PayPal 支付区域 -->
+            <div class="paypal-button-container">
+                <!-- 1. 容器 -->
+                <div id="paypal-container-LEYDCXN44JF9L"></div>
+                
+                <!-- 2. 你提供的 SDK 脚本 -->
+                <script src="https://www.paypal.com/sdk/js?client-id=BAAe5n21eWh77urXweCv0_5c9rFXH02OgcO22n7RSbnCUUsIUTUcZnd34p_GzcNzdOxzRfkLHqsPJ7_WBU&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+                
+                <!-- 3. 你提供的渲染脚本 -->
+                <script>
+                  paypal.HostedButtons({
+                    hostedButtonId: "LEYDCXN44JF9L",
+                  }).render("#paypal-container-LEYDCXN44JF9L")
+                </script>
+            </div>
         </div>
-    </main>
 
-    <footer class="text-center p-10 text-gray-400">
-        © 2024 Global Free Store. Powered by Vercel.
-    </footer>
+        <!-- 底部信任标识 -->
+        <div class="bg-gray-50 p-4 border-t border-gray-100 flex justify-center space-x-4">
+            <span class="text-xs text-gray-400 italic">🔒 Secure SSL Encrypted Payment</span>
+        </div>
+    </div>
+
 </body>
 </html>
