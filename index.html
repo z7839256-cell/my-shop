@@ -1,103 +1,831 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Store | Secure Checkout</title>
-    <!-- 使用 Tailwind CSS 保证专业感 -->
+
+    <title>Luxe Store — Minimalist Premium Watch</title>
+    <meta name="description" content="Minimalist Premium Watch Edition. Timeless design, sapphire glass and international warranty.">
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
-        /* 确保 PayPal 按钮宽度自适应 */
-        #paypal-container-LEYDCXN44JF9L { width: 100%; min-height: 150px; }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        .product-main {
+            transition: opacity .25s ease, transform .25s ease;
+        }
+
+        .thumb.active {
+            border-color: #111827;
+            opacity: 1;
+        }
+
+        .thumb {
+            opacity: .65;
+            transition: all .2s ease;
+        }
+
+        .thumb:hover {
+            opacity: 1;
+        }
+
+        #paypal-container-LEYDCXN44JF9L {
+            width: 100%;
+            min-height: 150px;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .policy-modal {
+            display: none;
+        }
+
+        .policy-modal.show {
+            display: flex;
+        }
     </style>
 </head>
-<body class="bg-gray-50 font-sans antialiased">
 
-    <!-- 导航栏 -->
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-xl font-bold tracking-tighter text-blue-600 italic">LUXE STORE</div>
-            <div class="text-xs text-green-500 font-bold flex items-center">
-                <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                SYSTEMS NORMAL
+<body class="bg-[#fafafa] text-gray-900 antialiased">
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="sticky top-0 z-50 border-b border-gray-200/70 bg-white/90 backdrop-blur-xl">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="h-16 flex items-center justify-between">
+
+            <a href="#" class="flex items-center gap-3">
+                <span class="text-lg sm:text-xl font-black tracking-[-0.06em]">
+                    LUXE
+                </span>
+
+                <span class="hidden sm:block text-[10px] tracking-[0.28em] text-gray-400 uppercase">
+                    Store
+                </span>
+            </a>
+
+            <div class="flex items-center gap-2 text-[10px] sm:text-xs text-gray-500">
+                <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                </span>
+
+                Secure checkout
             </div>
+
         </div>
-    </nav>
 
-    <!-- 产品主区域 -->
-    <main class="max-w-4xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-12">
-        
-        <!-- 左侧：产品图片 -->
-        <div class="space-y-4">
-            <div class="rounded-3xl overflow-hidden shadow-2xl bg-white border border-gray-100">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800" 
-                     alt="Product" class="w-full h-auto transform hover:scale-105 transition duration-500">
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN PRODUCT AREA
+========================================================= -->
+
+<main class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-16">
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-10 lg:gap-20 items-start">
+
+
+        <!-- =====================================================
+             PRODUCT GALLERY
+        ====================================================== -->
+
+        <section>
+
+            <div class="relative overflow-hidden rounded-[28px] bg-white border border-gray-200 shadow-[0_20px_70px_rgba(0,0,0,.07)]">
+
+                <div class="absolute top-5 left-5 z-10">
+                    <span class="inline-flex items-center rounded-full bg-black px-4 py-2 text-[10px] font-bold tracking-[.18em] text-white uppercase">
+                        Official Edition
+                    </span>
+                </div>
+
+                <img
+                    id="mainProductImage"
+                    class="product-main w-full aspect-square object-cover"
+                    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=85&w=1200"
+                    alt="Minimalist Premium Watch"
+                >
+
             </div>
-            <!-- 小图/细节展示 -->
-            <div class="grid grid-cols-3 gap-2">
-                <div class="bg-gray-200 h-20 rounded-lg"></div>
-                <div class="bg-gray-200 h-20 rounded-lg"></div>
-                <div class="bg-gray-200 h-20 rounded-lg"></div>
+
+
+            <!-- thumbnails -->
+
+            <div class="grid grid-cols-4 gap-3 mt-4">
+
+                <button
+                    type="button"
+                    class="thumb active overflow-hidden rounded-xl border-2 border-gray-900 bg-white"
+                    onclick="changeImage(this, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=85&w=1200')"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400"
+                        class="w-full aspect-square object-cover"
+                        alt="Watch front view"
+                    >
+                </button>
+
+
+                <button
+                    type="button"
+                    class="thumb overflow-hidden rounded-xl border-2 border-transparent bg-white"
+                    onclick="changeImage(this, 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=85&w=1200')"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=400"
+                        class="w-full aspect-square object-cover"
+                        alt="Watch detail"
+                    >
+                </button>
+
+
+                <button
+                    type="button"
+                    class="thumb overflow-hidden rounded-xl border-2 border-transparent bg-white"
+                    onclick="changeImage(this, 'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&q=85&w=1200')"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&q=80&w=400"
+                        class="w-full aspect-square object-cover"
+                        alt="Watch side view"
+                    >
+                </button>
+
+
+                <button
+                    type="button"
+                    class="thumb overflow-hidden rounded-xl border-2 border-transparent bg-white"
+                    onclick="changeImage(this, 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=85&w=1200')"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=400"
+                        class="w-full aspect-square object-cover"
+                        alt="Premium watch detail"
+                    >
+                </button>
+
             </div>
-        </div>
 
-        <!-- 右侧：详情与支付 -->
-        <div class="flex flex-col justify-center">
-            <div class="mb-6">
-                <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold rounded-full uppercase tracking-widest">Official Release</span>
-                <h1 class="text-3xl font-extrabold text-gray-900 mt-4 leading-tight">Minimalist Premium Watch Edition</h1>
-                <p class="text-2xl text-gray-900 mt-2 font-light">$49.00 <span class="text-sm text-gray-400 line-through ml-2">$99.00</span></p>
-            </div>
 
-            <p class="text-gray-500 text-sm leading-relaxed mb-8">
-                Designed for the modern individual. Features scratch-resistant sapphire glass, water resistance, and a 2-year international warranty. Fast global shipping included.
-            </p>
+            <!-- product highlights -->
 
-            <!-- PAYPAL 支付按钮开始 -->
-            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-                <!-- 1. PayPal 容器 -->
-                <div id="paypal-container-LEYDCXN44JF9L"></div>
-                
-                <!-- 2. 你提供的 PayPal SDK 脚本 -->
-                <script src="https://www.paypal.com/sdk/js?client-id=BAAe5n21eWh77urXweCv0_5c9rFXH02OgcO22n7RSbnCUUsIUTUcZnd34p_GzcNzdOxzRfkLHqsPJ7_WBU&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
-                
-                <!-- 3. 你提供的渲染脚本 -->
-                <script>
-                  paypal.HostedButtons({
-                    hostedButtonId: "LEYDCXN44JF9L",
-                  }).render("#paypal-container-LEYDCXN44JF9L")
-                </script>
+            <div class="grid grid-cols-3 border-y border-gray-200 mt-8 py-6">
 
-                <!-- 信任图标 -->
-                <div class="mt-4 flex flex-col items-center border-t pt-4">
-                    <img src="https://help.zazzle.com/hc/article_attachments/360010513393/Logos-01.png" alt="Payment Methods" class="h-6 opacity-60">
-                    <p class="text-[9px] text-gray-400 mt-2 uppercase tracking-widest flex items-center">
-                        <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
-                        Secure 256-bit SSL Encrypted Payment
+                <div class="text-center px-2 border-r border-gray-200">
+                    <div class="text-lg mb-1">◈</div>
+                    <p class="text-[10px] font-semibold uppercase tracking-wider">
+                        Sapphire
+                    </p>
+                    <p class="text-[9px] text-gray-400 mt-1">
+                        Scratch resistant
                     </p>
                 </div>
-            </div>
-            <!-- PAYPAL 支付按钮结束 -->
-        </div>
-    </main>
 
-    <!-- 底部：法律政策页面 (PayPal 审核核心) -->
-    <footer class="bg-white border-t border-gray-100 mt-20 py-12">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <div class="flex flex-wrap justify-center gap-6 mb-8 text-xs font-medium text-gray-500 uppercase tracking-widest">
-                <a href="#" class="hover:text-blue-600 transition underline underline-offset-4">Shipping Policy</a>
-                <a href="#" class="hover:text-blue-600 transition underline underline-offset-4">Refund Policy</a>
-                <a href="#" class="hover:text-blue-600 transition underline underline-offset-4">Privacy Policy</a>
-                <a href="#" class="hover:text-blue-600 transition underline underline-offset-4">Terms of Service</a>
-                <a href="#" class="hover:text-blue-600 transition underline underline-offset-4">Contact Us</a>
+                <div class="text-center px-2 border-r border-gray-200">
+                    <div class="text-lg mb-1">◌</div>
+                    <p class="text-[10px] font-semibold uppercase tracking-wider">
+                        Water Resistant
+                    </p>
+                    <p class="text-[9px] text-gray-400 mt-1">
+                        Everyday protection
+                    </p>
+                </div>
+
+                <div class="text-center px-2">
+                    <div class="text-lg mb-1">◇</div>
+                    <p class="text-[10px] font-semibold uppercase tracking-wider">
+                        Warranty
+                    </p>
+                    <p class="text-[9px] text-gray-400 mt-1">
+                        2-year coverage
+                    </p>
+                </div>
+
             </div>
-            <p class="text-[10px] text-gray-400 leading-relaxed">
-                © 2024 Luxe Store Global. All orders are processed securely via PayPal.<br>
-                The information provided on this store is not official advice. 
-                Shipping times may vary by location (Average: 7-15 business days).
-            </p>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PRODUCT DETAILS
+        ====================================================== -->
+
+        <section class="lg:sticky lg:top-24">
+
+            <div class="max-w-xl">
+
+                <p class="text-[10px] font-bold tracking-[.25em] uppercase text-gray-400">
+                    LUXE COLLECTION / 2026
+                </p>
+
+
+                <h1 class="mt-4 text-3xl sm:text-4xl xl:text-[46px] font-semibold tracking-[-.045em] leading-[1.08]">
+                    Minimalist Premium
+                    <span class="block">Watch Edition</span>
+                </h1>
+
+
+                <div class="flex items-center gap-4 mt-6">
+
+                    <span class="text-3xl font-medium tracking-tight">
+                        $49.00
+                    </span>
+
+                    <span class="text-sm text-gray-400 line-through">
+                        $99.00
+                    </span>
+
+                    <span class="rounded-full bg-gray-900 text-white px-3 py-1 text-[9px] font-bold tracking-wider uppercase">
+                        50% OFF
+                    </span>
+
+                </div>
+
+
+                <div class="mt-6 flex items-center gap-2">
+
+                    <div class="flex text-sm">
+                        ★★★★★
+                    </div>
+
+                    <span class="text-xs text-gray-500">
+                        Premium Edition
+                    </span>
+
+                </div>
+
+
+                <p class="mt-7 text-sm leading-7 text-gray-500">
+                    Designed for the modern individual, the Minimalist Premium Watch
+                    combines a refined silhouette with everyday durability.
+                    Its clean profile is designed to remain timeless rather than
+                    follow short-lived trends.
+                </p>
+
+
+                <!-- product specifications -->
+
+                <div class="mt-8 rounded-2xl border border-gray-200 bg-white overflow-hidden">
+
+                    <div class="px-5 py-4 border-b border-gray-100">
+                        <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gray-400">
+                            Product details
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 text-xs">
+
+                        <div class="px-5 py-4 border-b border-r border-gray-100">
+                            <span class="text-gray-400 block mb-1">Glass</span>
+                            Sapphire crystal
+                        </div>
+
+                        <div class="px-5 py-4 border-b border-gray-100">
+                            <span class="text-gray-400 block mb-1">Movement</span>
+                            Quartz
+                        </div>
+
+                        <div class="px-5 py-4 border-r border-gray-100">
+                            <span class="text-gray-400 block mb-1">Water resistance</span>
+                            Everyday use
+                        </div>
+
+                        <div class="px-5 py-4">
+                            <span class="text-gray-400 block mb-1">Warranty</span>
+                            2 years
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PAYPAL CHECKOUT
+                ================================================== -->
+
+                <div class="mt-8 rounded-3xl border border-gray-200 bg-white p-5 sm:p-7 shadow-[0_15px_50px_rgba(0,0,0,.05)]">
+
+                    <div class="flex items-start justify-between mb-5">
+
+                        <div>
+                            <h2 class="font-semibold text-sm">
+                                Secure checkout
+                            </h2>
+
+                            <p class="text-xs text-gray-400 mt-1">
+                                Complete your purchase securely with PayPal.
+                            </p>
+                        </div>
+
+                        <div class="text-[9px] font-bold tracking-wider uppercase text-emerald-600">
+                            Protected
+                        </div>
+
+                    </div>
+
+
+                    <!-- PayPal Hosted Button -->
+
+                    <div id="paypal-container-LEYDCXN44JF9L"></div>
+
+
+                    <!-- PayPal SDK -->
+
+                    <script
+                        src="https://www.paypal.com/sdk/js?client-id=BAAe5n21eWh77urXweCv0_5c9rFXH02OgcO22n7RSbnCUUsIUTUcZnd34p_GzcNzdOxzRfkLHqsPJ7_WBU&components=hosted-buttons&disable-funding=venmo&currency=USD">
+                    </script>
+
+
+                    <script>
+                        paypal.HostedButtons({
+                            hostedButtonId: "LEYDCXN44JF9L",
+                        }).render("#paypal-container-LEYDCXN44JF9L");
+                    </script>
+
+
+                    <div class="border-t border-gray-100 mt-5 pt-5">
+
+                        <div class="flex justify-center gap-6 text-[9px] text-gray-400">
+
+                            <span>PayPal</span>
+                            <span>Visa</span>
+                            <span>Mastercard</span>
+                            <span>Amex</span>
+
+                        </div>
+
+                        <div class="flex justify-center items-center gap-2 mt-4 text-[9px] text-gray-400 uppercase tracking-widest">
+
+                            <svg
+                                class="w-3 h-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"/>
+                            </svg>
+
+                            Secure payment processing
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PURCHASE BENEFITS
+                ================================================== -->
+
+                <div class="mt-6 space-y-3">
+
+                    <div class="flex gap-4 items-center">
+                        <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sm">
+                            ✓
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold">
+                                International shipping
+                            </p>
+
+                            <p class="text-[10px] text-gray-400">
+                                Estimated delivery: 7–15 business days
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="flex gap-4 items-center">
+
+                        <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sm">
+                            ↺
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold">
+                                Customer support
+                            </p>
+
+                            <p class="text-[10px] text-gray-400">
+                                Assistance available for order questions
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="flex gap-4 items-center">
+
+                        <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sm">
+                            ◇
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold">
+                                2-year warranty
+                            </p>
+
+                            <p class="text-[10px] text-gray-400">
+                                Warranty terms apply
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================================
+     BRAND / TRUST SECTION
+========================================================= -->
+
+<section class="border-y border-gray-200 bg-white">
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+
+            <div>
+                <div class="text-xl mb-3">01</div>
+                <h3 class="font-semibold text-sm">
+                    Designed to last
+                </h3>
+                <p class="text-xs text-gray-400 leading-6 mt-2">
+                    A restrained design created for everyday wear
+                    and long-term versatility.
+                </p>
+            </div>
+
+            <div>
+                <div class="text-xl mb-3">02</div>
+                <h3 class="font-semibold text-sm">
+                    Global delivery
+                </h3>
+                <p class="text-xs text-gray-400 leading-6 mt-2">
+                    International shipping is available to supported
+                    destinations.
+                </p>
+            </div>
+
+            <div>
+                <div class="text-xl mb-3">03</div>
+                <h3 class="font-semibold text-sm">
+                    Secure payment
+                </h3>
+                <p class="text-xs text-gray-400 leading-6 mt-2">
+                    Payments are processed through PayPal's secure
+                    payment infrastructure.
+                </p>
+            </div>
+
         </div>
-    </footer>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="bg-[#111] text-white">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+
+        <div class="flex flex-col md:flex-row justify-between gap-10">
+
+            <div>
+
+                <div class="text-xl font-black tracking-[-.06em]">
+                    LUXE
+                </div>
+
+                <p class="text-xs text-gray-500 mt-3 max-w-xs leading-6">
+                    Minimal objects. Refined details.
+                    Designed for modern everyday life.
+                </p>
+
+            </div>
+
+
+            <div class="flex flex-wrap gap-x-7 gap-y-4 text-[10px] uppercase tracking-wider text-gray-400">
+
+                <button onclick="openPolicy('shipping')"
+                        class="hover:text-white transition">
+                    Shipping
+                </button>
+
+                <button onclick="openPolicy('refund')"
+                        class="hover:text-white transition">
+                    Refunds
+                </button>
+
+                <button onclick="openPolicy('privacy')"
+                        class="hover:text-white transition">
+                    Privacy
+                </button>
+
+                <button onclick="openPolicy('terms')"
+                        class="hover:text-white transition">
+                    Terms
+                </button>
+
+                <button onclick="openPolicy('contact')"
+                        class="hover:text-white transition">
+                    Contact
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="border-t border-gray-800 mt-10 pt-6">
+
+            <p class="text-[9px] text-gray-600 leading-5">
+                © 2026 Luxe Store Global. All rights reserved.
+                Product availability, shipping times, warranty coverage
+                and refund eligibility are subject to the applicable
+                store policies.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     POLICY MODAL
+========================================================= -->
+
+<div
+    id="policyModal"
+    class="policy-modal fixed inset-0 z-[100] items-center justify-center p-5 bg-black/60 backdrop-blur-sm"
+>
+
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+
+        <button
+            onclick="closePolicy()"
+            class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 transition text-gray-600"
+            aria-label="Close"
+        >
+            ×
+        </button>
+
+        <div class="p-7 sm:p-10">
+
+            <p
+                id="policyLabel"
+                class="text-[9px] font-bold uppercase tracking-[.25em] text-gray-400"
+            ></p>
+
+            <h2
+                id="policyTitle"
+                class="text-2xl font-semibold mt-3"
+            ></h2>
+
+            <div
+                id="policyContent"
+                class="mt-6 text-sm text-gray-500 leading-7"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    /* Product image switch */
+
+    function changeImage(button, image) {
+
+        const mainImage = document.getElementById("mainProductImage");
+
+        document.querySelectorAll(".thumb").forEach(function(item) {
+            item.classList.remove("active", "border-gray-900");
+            item.classList.add("border-transparent");
+        });
+
+        button.classList.add("active", "border-gray-900");
+        button.classList.remove("border-transparent");
+
+        mainImage.style.opacity = "0";
+
+        setTimeout(function() {
+            mainImage.src = image;
+            mainImage.style.opacity = "1";
+        }, 150);
+    }
+
+
+
+    /* Policy content */
+
+    const policies = {
+
+        shipping: {
+            label: "Customer information",
+            title: "Shipping Policy",
+            content: `
+                <p>
+                    Orders are processed after successful payment confirmation.
+                    Estimated delivery times may vary depending on destination,
+                    customs processing and local carrier conditions.
+                </p>
+
+                <p class="mt-4">
+                    Typical international delivery is estimated at
+                    <strong>7–15 business days</strong>, although delays may occur
+                    outside the seller's control.
+                </p>
+
+                <p class="mt-4">
+                    Customers are responsible for providing accurate shipping
+                    information at checkout.
+                </p>
+            `
+        },
+
+        refund: {
+            label: "Customer information",
+            title: "Refund Policy",
+            content: `
+                <p>
+                    Refund requests are reviewed according to the condition of
+                    the product and the circumstances of the request.
+                </p>
+
+                <p class="mt-4">
+                    Items must generally be returned in unused and resalable
+                    condition where a return is approved.
+                </p>
+
+                <p class="mt-4">
+                    Please contact customer support before returning an item so
+                    that the appropriate return instructions can be provided.
+                </p>
+            `
+        },
+
+        privacy: {
+            label: "Legal",
+            title: "Privacy Policy",
+            content: `
+                <p>
+                    We respect your privacy and only use customer information
+                    where necessary to process orders, provide support and
+                    operate the store.
+                </p>
+
+                <p class="mt-4">
+                    Payment information is processed by the applicable payment
+                    provider and is not stored directly by this storefront.
+                </p>
+            `
+        },
+
+        terms: {
+            label: "Legal",
+            title: "Terms of Service",
+            content: `
+                <p>
+                    By using this store and purchasing products, you agree to
+                    provide accurate information and comply with the applicable
+                    store policies.
+                </p>
+
+                <p class="mt-4">
+                    Product descriptions, availability and delivery estimates
+                    may change without notice.
+                </p>
+
+                <p class="mt-4">
+                    Any warranty or refund rights are subject to the applicable
+                    warranty and refund terms.
+                </p>
+            `
+        },
+
+        contact: {
+            label: "Customer service",
+            title: "Contact Us",
+            content: `
+                <p>
+                    For order questions, shipping inquiries or product support,
+                    please contact the store through your designated customer
+                    service email address.
+                </p>
+
+                <p class="mt-4 font-medium text-gray-800">
+                    Replace this section with your actual support email before
+                    publishing the store.
+                </p>
+            `
+        }
+
+    };
+
+
+
+    function openPolicy(type) {
+
+        const policy = policies[type];
+
+        if (!policy) return;
+
+        document.getElementById("policyLabel").textContent = policy.label;
+        document.getElementById("policyTitle").textContent = policy.title;
+        document.getElementById("policyContent").innerHTML = policy.content;
+
+        document.getElementById("policyModal").classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+
+
+
+    function closePolicy() {
+
+        document.getElementById("policyModal").classList.remove("show");
+        document.body.style.overflow = "";
+    }
+
+
+
+    document.getElementById("policyModal").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closePolicy();
+        }
+
+    });
+
+
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closePolicy();
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
+```
